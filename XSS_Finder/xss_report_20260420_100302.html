@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XSS Report — 2026-04-20 10:03:02</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0B0818;color:#D0C8F0;padding-bottom:60px}
+a{color:#A78BFA}
+.hdr{background:linear-gradient(135deg,#1A0D2E,#0F172A);border-bottom:2px solid #6C3FC7;padding:32px 44px 24px;overflow:hidden;position:relative}
+.hdr::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 60px,rgba(108,63,199,.04) 60px,rgba(108,63,199,.04) 61px)}
+.ht{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;position:relative}
+.logo{display:flex;align-items:center;gap:13px}
+.li{width:50px;height:50px;background:linear-gradient(135deg,#6C3FC7,#A855F7);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 0 18px rgba(168,85,247,.4)}
+.lt h1{font-size:21px;font-weight:700;color:#E9D5FF}.lt p{font-size:11px;color:#7C6A9E;margin-top:3px}
+.badge{padding:6px 18px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:.5px;align-self:flex-start}
+.badge.vuln{background:rgba(239,68,68,.15);color:#F87171;border:1px solid rgba(239,68,68,.35)}
+.badge.safe{background:rgba(34,197,94,.12);color:#4ADE80;border:1px solid rgba(34,197,94,.3)}
+.hm{display:flex;flex-wrap:wrap;gap:26px;margin-top:22px;position:relative}
+.mi{display:flex;flex-direction:column;gap:3px}
+.ml{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:#6B5A8A;font-weight:600}
+.mv{font-size:13px;color:#C4B5FD;font-family:'Courier New',monospace}
+.main{max-width:1100px;margin:0 auto;padding:36px 22px 0}
+.wbar{background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.2);border-radius:10px;padding:12px 18px;margin-bottom:24px;font-size:12.5px;color:#FCD34D}
+/* Exec summary */
+.es{background:#120D22;border:1px solid #2A1D4A;border-radius:14px;margin-bottom:26px;overflow:hidden}
+.sh{background:linear-gradient(90deg,#1E1040,#160E30);padding:15px 22px;border-bottom:1px solid #2A1D4A}
+.sh h2{font-size:14px;font-weight:600;color:#E2D9FF}
+.eb{display:flex;align-items:stretch;flex-wrap:wrap}
+/* Donut */
+.dw{padding:30px 36px;display:flex;flex-direction:column;align-items:center;gap:14px;border-right:1px solid #1E1535;min-width:210px}
+.dn{width:124px;height:124px;border-radius:50%;background:conic-gradient(#EF4444 0deg 0deg,#22C55E 0deg 0deg,#EAB308 0deg 0deg,#2A1D4A 0deg 360deg);position:relative}
+.dn::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:70px;height:70px;border-radius:50%;background:#120D22}
+.dl{font-size:11px;color:#7C6A9E;text-align:center;line-height:1.8}
+/* Stat bars */
+.sb{flex:1;padding:26px 30px;display:flex;flex-direction:column;gap:16px;min-width:280px}
+.sr{display:flex;flex-direction:column;gap:5px}
+.st{display:flex;justify-content:space-between;align-items:baseline}
+.sl{font-size:12px;font-weight:600}
+.sc{font-size:20px;font-weight:700;font-family:'Courier New',monospace}
+.ss{font-size:11px;color:#5C4A7A;margin-top:-2px}
+.sw{background:#1A1030;border-radius:6px;height:9px;overflow:hidden}
+.sf{height:100%;border-radius:6px;min-width:4px}
+.sv .sl,.sv .sc{color:#F87171} .sv .sf{background:linear-gradient(90deg,#EF4444,#F87171)}
+.sk .sl,.sk .sc{color:#4ADE80} .sk .sf{background:linear-gradient(90deg,#16A34A,#4ADE80)}
+.se .sl,.se .sc{color:#FACC15} .se .sf{background:linear-gradient(90deg,#CA8A04,#FACC15)}
+.sq .sl,.sq .sc{color:#7C6A9E} .sq .sf{background:linear-gradient(90deg,#3D2E5A,#6B5A8A)}
+/* Totals */
+.tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid #1E1535}
+.tc{padding:15px 20px;text-align:center;border-right:1px solid #1E1535}
+.tc:last-child{border-right:none}
+.tc .v{font-size:24px;font-weight:700;font-family:'Courier New',monospace;color:#C4B5FD}
+.tc .l{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#5C4A7A;margin-top:3px}
+/* Sec */
+.sec{background:#120D22;border:1px solid #2A1D4A;border-radius:14px;margin-bottom:26px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{background:#1A1030;color:#9585BB;font-size:11px;text-transform:uppercase;letter-spacing:1px;padding:12px 18px;text-align:left;font-weight:600}
+td{padding:13px 18px;border-top:1px solid #1E1535;vertical-align:middle;font-size:13px}
+tr:hover td{background:rgba(108,63,199,.06)}
+.num{color:#7C6A9E;font-family:monospace;text-align:center}
+.tag{background:rgba(168,85,247,.15);color:#C084FC;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+code.cp{background:rgba(34,197,94,.1);color:#4ADE80;padding:3px 8px;border-radius:5px;font-size:12px}
+code.cy{background:rgba(239,68,68,.1);color:#FCA5A5;padding:3px 8px;border-radius:5px;font-size:11.5px;word-break:break-all}
+.ul{font-size:12px;padding:4px 11px;background:rgba(108,63,199,.2);border-radius:6px}
+.nv{text-align:center;color:#4ADE80;padding:26px;font-size:14px}
+.bw{background:#1A1030;border-radius:4px;height:8px;overflow:hidden}
+.b{height:100%;background:linear-gradient(90deg,#6C3FC7,#A855F7);border-radius:4px;min-width:4px}
+/* Remed */
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.ri{padding:17px 21px;border-top:1px solid #1E1535}
+.ri:nth-child(odd){border-right:1px solid #1E1535}
+.rt{font-size:13px;font-weight:600;color:#E2D9FF;margin-bottom:4px}
+.rd{font-size:12px;color:#7C6A9E;line-height:1.55}
+.footer{margin-top:44px;text-align:center;font-size:11px;color:#3D2E5A;line-height:1.8}
+.footer span{color:#5C4A7A}
+</style></head><body>
+
+<div class="hdr">
+<div class="ht">
+<div class="logo"><div class="li">&#x1F43A;</div><div class="lt"><h1>XSS Finder &mdash; Scan Report</h1><p>Cyber Wolf Team &middot; Mini Project &middot; Authorized Testing Only</p></div></div>
+<span class="badge safe">CLEAN</span>
+</div>
+<div class="hm">
+<div class="mi"><span class="ml">Target</span><span class="mv">https://xss-game.appspot.com</span></div>
+<div class="mi"><span class="ml">Timestamp</span><span class="mv">2026-04-20 10:03:02</span></div>
+<div class="mi"><span class="ml">Duration</span><span class="mv">1.0s</span></div>
+<div class="mi"><span class="ml">Payloads Loaded</span><span class="mv">9041</span></div>
+</div>
+</div>
+
+<div class="main">
+<div class="wbar">&#9888; This report is for <strong>authorized security testing only</strong>. Unauthorized testing is illegal.</div>
+
+<div class="es">
+<div class="sh"><h2>&#128202; Payload Execution Summary</h2></div>
+<div class="eb">
+  <div class="dw">
+    <div class="dn"></div>
+    <div class="dl"><span style="color:#F87171">&#9632;</span> Vulnerable &nbsp;<span style="color:#4ADE80">&#9632;</span> Safe<br><span style="color:#FACC15">&#9632;</span> Errors &nbsp;<span style="color:#3D2E5A">&#9632;</span> Skipped</div>
+  </div>
+  <div class="sb">
+    <div class="sr sv">
+      <div class="st"><span class="sl">&#128680; Executed &amp; Vulnerable</span><span class="sc">0</span></div>
+      <div class="ss">Payload reflected in response &mdash; 0% of requests sent</div>
+      <div class="sw"><div class="sf" style="width:0%"></div></div>
+    </div>
+    <div class="sr sk">
+      <div class="st"><span class="sl">&#10003; Executed &amp; Safe</span><span class="sc">0</span></div>
+      <div class="ss">Sent &amp; processed, no reflection &mdash; 0% of requests sent</div>
+      <div class="sw"><div class="sf" style="width:0%"></div></div>
+    </div>
+    <div class="sr se">
+      <div class="st"><span class="sl">&#9888; Errors — Not Processed</span><span class="sc">0</span></div>
+      <div class="ss">Timeout / connection failure &mdash; 0% of requests sent</div>
+      <div class="sw"><div class="sf" style="width:0%"></div></div>
+    </div>
+    <div class="sr sq">
+      <div class="st"><span class="sl">&#8212; Skipped</span><span class="sc">9041</span></div>
+      <div class="ss">No injection point found &mdash; 100.0% of total payloads</div>
+      <div class="sw"><div class="sf" style="width:100.0%"></div></div>
+    </div>
+  </div>
+</div>
+<div class="tr">
+<div class="tc"><div class="v">9041</div><div class="l">Loaded</div></div>
+<div class="tc"><div class="v">0</div><div class="l">Sent</div></div>
+<div class="tc"><div class="v" style="color:#F87171">0</div><div class="l">Vulnerable</div></div>
+<div class="tc"><div class="v" style="color:#4ADE80">0</div><div class="l">Safe</div></div>
+<div class="tc"><div class="v" style="color:#FACC15">0</div><div class="l">Errors</div></div>
+<div class="tc"><div class="v">9041</div><div class="l">Skipped</div></div>
+</div>
+</div>
+
+<div class="sec">
+<div class="sh"><h2>&#128680; Vulnerability Findings &mdash; 0 results</h2></div>
+<table><thead><tr><th style="width:48px">#</th><th>Type</th><th>Parameter</th><th>Payload</th><th style="width:80px">URL</th></tr></thead>
+<tbody><tr><td colspan="5" class="nv">No XSS vulnerabilities detected.</td></tr></tbody></table>
+</div>
+
+<div class="sec">
+<div class="sh"><h2>&#128230; Payload Category Coverage</h2></div>
+<table><thead><tr><th>Category</th><th style="width:70px">Count</th><th>Coverage</th></tr></thead>
+<tbody><tr><td>Basic Script</td><td class="num">384</td><td><div class="bw"><div class="b" style="width:4%"></div></div></td></tr><tr><td>Image Tag</td><td class="num">128</td><td><div class="bw"><div class="b" style="width:1%"></div></div></td></tr><tr><td>SVG Vector</td><td class="num">79</td><td><div class="bw"><div class="b" style="width:0%"></div></div></td></tr><tr><td>Input/Form</td><td class="num">981</td><td><div class="bw"><div class="b" style="width:10%"></div></div></td></tr><tr><td>Body/HTML</td><td class="num">618</td><td><div class="bw"><div class="b" style="width:6%"></div></div></td></tr><tr><td>Quote Breakout</td><td class="num">30</td><td><div class="bw"><div class="b" style="width:0%"></div></div></td></tr><tr><td>JS URI</td><td class="num">17</td><td><div class="bw"><div class="b" style="width:0%"></div></div></td></tr><tr><td>Encoded</td><td class="num">1</td><td><div class="bw"><div class="b" style="width:0%"></div></div></td></tr><tr><td>Filter Bypass</td><td class="num">256</td><td><div class="bw"><div class="b" style="width:2%"></div></div></td></tr></tbody></table>
+</div>
+
+<div class="sec">
+<div class="sh"><h2>&#128737; Remediation Recommendations</h2></div>
+<div class="rg"><div class="ri"><div class="rt">HTML-Encode Output</div><div class="rd">Escape &lt; &gt; &amp; &quot; before rendering. Use your framework's auto-escaping.</div></div><div class="ri"><div class="rt">Content Security Policy</div><div class="rd">Add a strict CSP header to block inline scripts and limit trusted origins.</div></div><div class="ri"><div class="rt">Server-Side Validation</div><div class="rd">Whitelist expected input. Reject or sanitize HTML/JS on the server.</div></div><div class="ri"><div class="rt">Secure Cookie Flags</div><div class="rd">Set HttpOnly and Secure flags on session cookies to prevent theft via XSS.</div></div><div class="ri"><div class="rt">Safe DOM APIs</div><div class="rd">Avoid innerHTML. Use textContent or createElement instead.</div></div><div class="ri"><div class="rt">Regular Audits</div><div class="rd">Run scans at every deployment. Combine with code review and responsible disclosure.</div></div></div>
+</div>
+</div>
+
+<div class="footer">
+<p>Generated by <span>XSS Finder v1.0</span> &middot; Cyber Wolf Team &middot; <span>2026-04-20 10:03:02</span></p>
+<p>For authorized educational and security testing only.</p>
+</div>
+</body></html>
